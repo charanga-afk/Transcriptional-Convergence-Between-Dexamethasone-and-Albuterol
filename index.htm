@@ -1,0 +1,258 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="RNA-seq reanalysis of dexamethasone and albuterol transcriptional responses in human airway smooth muscle cells using GEO dataset GSE52778.">
+  <title>Dexamethasone &amp; Albuterol | Transcriptomic Analysis</title>
+  <style>
+    :root {
+      --ink: #172b3a;
+      --muted: #5d6d79;
+      --blue: #176b87;
+      --blue-dark: #104b63;
+      --pale: #edf5f7;
+      --line: #dce6e9;
+      --white: #ffffff;
+      --bg: #f7fafb;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Inter, "Segoe UI", Arial, sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+      line-height: 1.65;
+    }
+    a { color: var(--blue); }
+    .topbar {
+      padding: 18px 7%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      background: var(--white);
+      border-bottom: 1px solid var(--line);
+    }
+    .brand { font-weight: 750; letter-spacing: .02em; }
+    .nav { display: flex; gap: 22px; flex-wrap: wrap; }
+    .nav a { text-decoration: none; color: var(--muted); font-size: .94rem; }
+    .nav a:hover { color: var(--blue); }
+    .hero {
+      padding: 88px 7% 76px;
+      background: linear-gradient(125deg, #eaf4f6 0%, #f8fbfc 60%, #e8f1f4 100%);
+    }
+    .hero-inner, main, footer { max-width: 1120px; margin: 0 auto; }
+    .eyebrow {
+      color: var(--blue);
+      font-size: .78rem;
+      font-weight: 750;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+    h1 {
+      max-width: 850px;
+      margin: 14px 0 20px;
+      font-size: clamp(2.25rem, 5vw, 4.2rem);
+      line-height: 1.1;
+      letter-spacing: -.045em;
+    }
+    .lead { max-width: 760px; color: #435866; font-size: 1.15rem; }
+    .actions { display: flex; flex-wrap: wrap; gap: 13px; margin-top: 30px; }
+    .button {
+      display: inline-block;
+      padding: 11px 19px;
+      border-radius: 7px;
+      text-decoration: none;
+      font-weight: 650;
+      border: 1px solid var(--blue);
+    }
+    .primary { background: var(--blue); color: white; }
+    .primary:hover { background: var(--blue-dark); }
+    .secondary { color: var(--blue); background: white; }
+    main { padding: 54px 7% 70px; }
+    section { margin: 0 0 56px; }
+    h2 { font-size: 1.75rem; line-height: 1.2; margin: 0 0 16px; }
+    h3 { margin: 0 0 8px; font-size: 1.05rem; }
+    .intro { max-width: 850px; color: var(--muted); }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 24px;
+    }
+    .card {
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 21px;
+    }
+    .card p { margin: 0; color: var(--muted); font-size: .95rem; }
+    .dataset {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-top: 22px;
+    }
+    .stat {
+      background: var(--pale);
+      border-radius: 9px;
+      padding: 18px;
+    }
+    .stat strong { display: block; font-size: 1.45rem; color: var(--blue-dark); }
+    .stat span { color: var(--muted); font-size: .9rem; }
+    .conditions { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 15px; }
+    .tag {
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 6px 12px;
+      color: #405663;
+      font-size: .9rem;
+    }
+    .note {
+      border-left: 4px solid var(--blue);
+      padding: 13px 18px;
+      background: var(--pale);
+      color: #405663;
+      border-radius: 0 8px 8px 0;
+    }
+    footer {
+      padding: 26px 7% 38px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: .9rem;
+    }
+    @media (max-width: 760px) {
+      .topbar { align-items: flex-start; flex-direction: column; }
+      .grid { grid-template-columns: 1fr; }
+      .dataset { grid-template-columns: 1fr; }
+      .hero { padding-top: 60px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">TRANSCRIPTOMICS PROJECT</div>
+    <nav class="nav" aria-label="Main navigation">
+      <a href="#about">About</a>
+      <a href="#analysis">Analysis</a>
+      <a href="#dataset">Dataset</a>
+      <a href="#reproducibility">Reproducibility</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="hero-inner">
+      <div class="eyebrow">RNA-seq · Bioinformatics · Computational Biology</div>
+      <h1>How do dexamethasone and albuterol shape gene expression in airway smooth muscle cells?</h1>
+      <p class="lead">
+        A transcriptomic reanalysis of public RNA-seq data to explore the individual
+        and combined responses to two treatments, identify shared and distinct
+        expression patterns, and investigate their underlying biological processes.
+      </p>
+      <div class="actions">
+        <a class="button primary" href="https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE52778" target="_blank" rel="noopener">Explore the GEO dataset</a>
+        <a class="button secondary" href="https://github.com/" target="_blank" rel="noopener">Find the project on GitHub</a>
+      </div>
+    </div>
+  </section>
+
+  <main>
+    <section id="about">
+      <div class="eyebrow">01 · Project overview</div>
+      <h2>About the project</h2>
+      <p class="intro">
+        This project uses the publicly available dataset <strong>GSE52778</strong>
+        from the NCBI Gene Expression Omnibus (GEO). The aim is to examine how
+        airway smooth muscle cells respond to dexamethasone and albuterol,
+        separately and in combination. Rather than focusing only on lists of
+        differentially expressed genes, the analysis also looks at shared
+        responses, differences in direction, functional enrichment and possible
+        regulatory patterns.
+      </p>
+    </section>
+
+    <section id="analysis">
+      <div class="eyebrow">02 · Workflow</div>
+      <h2>What the analysis covers</h2>
+      <div class="grid">
+        <article class="card">
+          <h3>Data preparation and quality control</h3>
+          <p>Retrieval of count data and sample metadata, followed by filtering and exploratory assessment of the dataset.</p>
+        </article>
+        <article class="card">
+          <h3>Differential expression</h3>
+          <p>DESeq2-based analysis to assess gene expression changes associated with each treatment.</p>
+        </article>
+        <article class="card">
+          <h3>Transcriptional convergence</h3>
+          <p>Comparison of shared genes and evaluation of concordant or discordant expression patterns.</p>
+        </article>
+        <article class="card">
+          <h3>Functional enrichment</h3>
+          <p>Investigation of biological themes using Gene Ontology, pathway analysis and gene set enrichment approaches.</p>
+        </article>
+        <article class="card">
+          <h3>Interaction networks</h3>
+          <p>Exploration of protein–protein interaction networks and connected gene modules.</p>
+        </article>
+        <article class="card">
+          <h3>Regulatory analysis</h3>
+          <p>Inference of transcription factor activity and examination of regulatory motifs and treatment interactions.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="dataset">
+      <div class="eyebrow">03 · Data</div>
+      <h2>Dataset at a glance</h2>
+      <p class="intro">The study design includes four donors measured across four experimental conditions.</p>
+      <div class="dataset">
+        <div class="stat"><strong>GSE52778</strong><span>NCBI GEO accession</span></div>
+        <div class="stat"><strong>16</strong><span>Samples in the analysis</span></div>
+        <div class="stat"><strong>4</strong><span>Donors</span></div>
+      </div>
+      <div class="conditions" aria-label="Experimental conditions">
+        <span class="tag">Untreated</span>
+        <span class="tag">Dexamethasone</span>
+        <span class="tag">Albuterol</span>
+        <span class="tag">Dexamethasone + Albuterol</span>
+      </div>
+    </section>
+
+    <section id="reproducibility">
+      <div class="eyebrow">04 · Reproducibility</div>
+      <h2>Methods and tools</h2>
+      <p class="intro">
+        The workflow is written in R Markdown. It brings together data retrieval,
+        processing, statistical analysis and visualisation in a single report.
+        Key tools include R, DESeq2, GEOquery, tidyverse, clusterProfiler,
+        msigdbr, STRINGdb, igraph and decoupleR.
+      </p>
+      <div class="note">
+        This page introduces the research question and workflow. Findings and
+        biological interpretations should be added after the corresponding
+        analyses have been completed and checked.
+      </div>
+    </section>
+
+    <section>
+      <div class="eyebrow">05 · About the author</div>
+      <h2>Luis Jose Charanga</h2>
+      <p class="intro">
+        Bioinformatics and computational biology researcher-in-training, with
+        interests in transcriptomics, gene regulation and the use of computational
+        approaches to investigate biological questions.
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    <div>© 2026 Luis Jose Charanga · Built for a research and learning project.</div>
+    <div>Data source: <a href="https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE52778" target="_blank" rel="noopener">NCBI GEO — GSE52778</a></div>
+  </footer>
+</body>
+</html>
